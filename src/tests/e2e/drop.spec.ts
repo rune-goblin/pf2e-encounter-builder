@@ -1,5 +1,7 @@
-import { test, expect, MODULE_ID } from './fixtures/foundry-clients';
+import { test, expect, moduleId } from 'foundry-test';
 import type { Page } from '@playwright/test';
+
+const MODULE_ID = moduleId();
 
 // Covers the side a dropped creature lands on — the wiring vitest can't see, since it lives in
 // the drop handler's reading of the DOM rather than in the encounter math. Before the fix every

@@ -1,11 +1,13 @@
-import { test, expect, MODULE_ID } from './fixtures/foundry-clients';
+import { test, expect, moduleId } from 'foundry-test';
+
+const MODULE_ID = moduleId();
 
 // Drives the public API end to end against a real Foundry to cover the Foundry-coupled half of
 // the skirmish feature that vitest can't reach: saveEncounter stamps each combatant with its
 // side, addEncounterToScene turns that into a token disposition (allies friendly, enemies
 // hostile), and encounterFromCombat reads it back so sides survive a save → place → load round
 // trip. Self-contained — it creates its own `__e2e_` NPC actors (one with the troop trait) rather
-// than depending on the world shipping any particular bestiary. Opt-in tier; see README.md.
+// than depending on the world shipping any particular bestiary.
 test.describe('Skirmish save/load round-trip', () => {
   let combatId: string | null = null;
   let sceneId: string | null = null;

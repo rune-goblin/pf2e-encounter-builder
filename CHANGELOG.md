@@ -4,6 +4,18 @@ Notable changes to **PF2E Encounter Builder**. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases before 0.1.4 predate this
 file; see the GitHub releases for their notes.
 
+## [Unreleased]
+
+### Changed
+
+- The e2e harness is the `foundry-test` package (`rune-goblin/foundry-test`). `playwright.config.ts`
+  calls its `defineFoundryConfig()`, defaulting `TEST_WORLD` to `pf2e-test` and `TEST_SYSTEM` to
+  `pf2e`; specs import `test` / `expect` from it. The copied harness (`scripts/setup-test-env.ts`,
+  `scripts/start-test-env.sh`, `src/tests/e2e/global-setup.ts`, `src/tests/e2e/fixtures/`,
+  `src/tests/e2e/README.md`) is gone; reports land in `test/e2e-report/` and `test/e2e-results/`.
+- The skills come from the `foundry` plugin (`foundry-module`, `foundry-pf2e`, `foundry-testing`),
+  enabled in `.claude/settings.json`; the copy in `.claude/skills/` is gone.
+
 ## [0.2.2] — 2026-08-01
 
 ### Fixed

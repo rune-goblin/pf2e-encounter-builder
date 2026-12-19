@@ -1,9 +1,11 @@
-import { test, expect, MODULE_ID } from './fixtures/foundry-clients';
+import { test, expect, moduleId } from 'foundry-test';
+
+const MODULE_ID = moduleId();
 
 // Drives loadCreatures against a real Foundry — the compendium-indexing path vitest can't reach
 // (it reads game.packs) and the exact code behind the "only world creatures, not the compendia"
 // bug. Self-contained: each test builds its own throwaway world Actor compendia (the test world
-// may ship no bestiary), asserts, and tears them down. Opt-in tier; see README.md.
+// may ship no bestiary), asserts, and tears them down.
 test.describe('Creature loading', () => {
   let createdPacks: string[] = [];
 
